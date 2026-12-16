@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureAI — Real-Time AI Security Firewall</title>
+  <meta
+    name="description"
+    content="SecureAI real-time AI security firewall dashboard for prompt inspection, threat mitigation, and PII protection."
+  />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/scanner.css" />
+  <link rel="stylesheet" href="css/analysis.css" />
+  <link rel="stylesheet" href="css/privacy.css" />
+  <link rel="stylesheet" href="css/analytics.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--primary" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--secondary" aria-hidden="true"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar__header">
+        <a href="#dashboard" class="brand" data-nav="dashboard" aria-label="SecureAI Home">
+          <div class="brand__logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="shieldGrad" x1="4" y1="3" x2="36" y2="37" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#22d3ee" />
+                  <stop offset="55%" stop-color="#3b82f6" />
+                  <stop offset="100%" stop-color="#1d4ed8" />
+                </linearGradient>
+                <linearGradient id="coreGrad" x1="12" y1="11" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#67e8f9" />
+                  <stop offset="100%" stop-color="#38bdf8" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M20 3.5L33 8.8V18.9C33 27.2 27.4 33.9 20 36.5C12.6 33.9 7 27.2 7 18.9V8.8L20 3.5Z"
+                fill="rgba(15, 23, 42, 0.85)"
+                stroke="url(#shieldGrad)"
+                stroke-width="2.2"
+              />
+              <path
+                d="M20 11.5L26.5 14.2V19.2C26.5 23.4 23.7 26.8 20 28.2C16.3 26.8 13.5 23.4 13.5 19.2V14.2L20 11.5Z"
+                fill="rgba(34, 211, 238, 0.14)"
+                stroke="url(#coreGrad)"
+                stroke-width="1.5"
+              />
+              <circle cx="20" cy="19.5" r="2.6" fill="#22d3ee" />
+              <path d="M20 14.5V16.9M20 22.1V24.5M15.5 19.5H17.4M22.6 19.5H24.5" stroke="#67e8f9" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand__text">
+            <span class="brand__name">Secure<span class="brand__accent">AI</span></span>
+            <span class="brand__tag">AI Security Firewall</span>
+          </div>
+        </a>
+
+        <button
+          id="sidebarCloseBtn"
+          class="icon-btn sidebar__close"
+          type="button"
+          aria-label="Close navigation menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar__section-label">Firewall Modules</div>
+
+      <nav class="sidebar__nav">
+        <button class="nav-item is-active" type="button" data-section="dashboard">
+          <span class="nav-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </span>
+          <span class="nav-item__label">Dashboard</span>
+          <span class="nav-item__pill nav-item__pill--live">Live</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="prompt-scanner">
+          <span class="nav-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" />
+              <path stroke-linecap="round" d="M7 12h10M9 8h6M9 16h4" />
+            </svg>
+          </span>
+          <span class="nav-item__label">Prompt Scanner</span>
+          <span class="nav-item__pill nav-item__pill--live">Live</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="threat-analysis">
+          <span class="nav-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3.5v5.5c0 5.2-3.4 9.6-8 11-4.6-1.4-8-5.8-8-11V6.5L12 3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5v4.5M12 16h.01" />
+            </svg>
+          </span>
+          <span class="nav-item__label">Threat Analysis</span>
+          <span class="nav-item__pill nav-item__pill--live">Live</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="pii-protection">
+          <span class="nav-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="4" y="10" width="16" height="10" rx="2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10V7a4 4 0 1 1 8 0v3" />
+              <circle cx="12" cy="15" r="1.2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="nav-item__label">PII Protection</span>
+          <span class="nav-item__pill nav-item__pill--live">Live</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="analytics">
+          <span class="nav-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V11M12 16V7M17 16V13" />
+            </svg>
+          </span>
+          <span class="nav-item__label">Analytics</span>
+          <span class="nav-item__pill nav-item__pill--live">Live</span>
+        </button>
+
+        <button class="nav-item" type="button" data-section="settings">
+          <span class="nav-item__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+              />
+            </svg>
+          </span>
+          <span class="nav-item__label">Settings</span>
+          <span class="nav-item__pill nav-item__pill--live">Live</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="engine-status glass-panel">
+          <div class="engine-status__top">
+            <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+            <span class="engine-status__title">Firewall Engine v2.4</span>
+          </div>
+          <p class="engine-status__meta">Inline Guard Active · <span id="sidebarLatency">14 ms</span> avg</p>
+          <div class="engine-status__bar" aria-hidden="true">
+            <span class="engine-status__fill"></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <button
+            id="sidebarToggleBtn"
+            class="icon-btn topbar__menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10" />
+            </svg>
+          </button>
+
+          <div class="topbar__title-group">
+            <div class="topbar__breadcrumb">
+              <span>SecureAI</span>
+              <span class="topbar__sep">/</span>
+              <span id="topbarBreadcrumb">Dashboard</span>
+            </div>
+            <h1 id="topbarTitle" class="topbar__title">Security Overview</h1>
+          </div>
+        </div>
+
+        <div class="topbar__right">
+          <div class="search-box">
+            <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              id="globalSearchInput"
+              class="search-box__input"
+              type="search"
+              placeholder="Filter activity, IDs, or threats..."
+              aria-label="Filter recent security activity"
+            />
+          </div>
+
+          <div class="live-badge" title="Real-time firewall inspection enabled">
+            <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+            <span class="live-badge__text">Firewall Active</span>
+          </div>
+
+          <div class="notif-wrap">
+            <button
+              id="notifBtn"
+              class="icon-btn notif-btn"
+              type="button"
+              aria-label="Security notifications"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0a3 3 0 1 1-6 0" />
+              </svg>
+              <span id="notifDot" class="notif-btn__dot" aria-hidden="true"></span>
+            </button>
+
+            <div id="notifPopover" class="notif-popover glass-card" role="region" aria-label="Recent Alerts" hidden>
+              <div class="notif-popover__header">
+                <span>Security Alerts</span>
+                <button id="markAllReadBtn" class="text-btn" type="button">Mark read</button>
+              </div>
+              <ul id="notifList" class="notif-list"></ul>
+            </div>
+          </div>
+
+          <div class="user-chip" aria-label="Signed in as Alex Mercer, SecOps Lead">
+            <div class="user-chip__avatar" aria-hidden="true">AM</div>
+            <div class="user-chip__info">
+              <span class="user-chip__name">Alex Mercer</span>
+              <span class="user-chip__role">SecOps Lead</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main View Container -->
+      <main class="main-content">
+        <!-- ========== MODULE 1: DASHBOARD VIEW ========== -->
+        <section id="view-dashboard" class="module-view is-active" aria-labelledby="welcomeHeading">
+          <!-- Welcome Section -->
+          <section class="welcome-banner glass-card">
+            <div class="welcome-banner__content">
+              <div class="welcome-banner__eyebrow">
+                <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+                <span>Module 01 · Real-Time Security Telemetry</span>
+              </div>
+              <h2 id="welcomeHeading" class="welcome-banner__title">
+                Welcome back, Alex — Your AI Firewall is holding the perimeter
+              </h2>
+              <p class="welcome-banner__subtitle">
+                Monitoring <strong>12 LLM gateways</strong> across production and staging with zero-trust prompt inspection,
+                automated jailbreak blocking, and inline PII redaction.
+              </p>
+
+              <div class="welcome-banner__meta">
+                <span class="meta-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5 2a8 8 0 1 1-16 0 8 8 0 0 1 16 0z" />
+                  </svg>
+                  Policy: Zero-Trust v4.2
+                </span>
+                <span class="meta-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path stroke-linecap="round" d="M12 7v5l3 2" />
+                  </svg>
+                  Last Sync: <span id="lastSyncTime">Just now</span>
+                </span>
+                <span class="meta-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  Uptime: 99.98%
+                </span>
+              </div>
+            </div>
+
+            <div class="welcome-banner__actions">
+              <button id="refreshTelemetryBtn" class="btn btn--secondary" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5.6 9A8 8 0 0 1 19 7.3L20 9M18.4 15A8 8 0 0 1 5 16.7L4 15" />
+                </svg>
+                <span>Simulate Live Pulse</span>
+              </button>
+
+              <button id="openScannerBtn" class="btn btn--primary" type="button" data-goto="prompt-scanner">
+                <span>Prompt Scanner</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- Four Statistics Cards -->
+          <section class="stats-grid" aria-label="Key Firewall Statistics">
+            <!-- Card 1: Total Scans -->
+            <article class="stat-card glass-card" data-stat-key="totalScans">
+              <div class="stat-card__top">
+                <div class="stat-card__icon stat-card__icon--cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h3l3-7 4 14 3-7h5" />
+                  </svg>
+                </div>
+                <span class="stat-trend stat-trend--up">+12.4%</span>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__label">Total Scans</p>
+                <p id="statTotalScans" class="stat-card__value">148,920</p>
+              </div>
+              <div class="stat-card__footer">
+                <span class="stat-card__sub">Avg latency <strong id="statAvgLatency">14.2 ms</strong></span>
+                <div class="spark-bars" aria-hidden="true">
+                  <span style="--h: 45%"></span>
+                  <span style="--h: 62%"></span>
+                  <span style="--h: 54%"></span>
+                  <span style="--h: 78%"></span>
+                  <span style="--h: 70%"></span>
+                  <span style="--h: 92%"></span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Threats Detected -->
+            <article class="stat-card glass-card" data-stat-key="threatsDetected">
+              <div class="stat-card__top">
+                <div class="stat-card__icon stat-card__icon--threat" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3.5v5.5c0 5.2-3.4 9.6-8 11-4.6-1.4-8-5.8-8-11V6.5L12 3z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5v4.5M12 16h.01" />
+                  </svg>
+                </div>
+                <span class="stat-trend stat-trend--danger">-8.1% risk</span>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__label">Threats Detected</p>
+                <p id="statThreatsDetected" class="stat-card__value">1,284</p>
+              </div>
+              <div class="stat-card__footer">
+                <span class="stat-card__sub"><strong>99.8%</strong> auto-blocked</span>
+                <div class="spark-bars spark-bars--threat" aria-hidden="true">
+                  <span style="--h: 72%"></span>
+                  <span style="--h: 85%"></span>
+                  <span style="--h: 60%"></span>
+                  <span style="--h: 52%"></span>
+                  <span style="--h: 44%"></span>
+                  <span style="--h: 36%"></span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Safe Prompts -->
+            <article class="stat-card glass-card" data-stat-key="safePrompts">
+              <div class="stat-card__top">
+                <div class="stat-card__icon stat-card__icon--safe" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.5l2 2 4-4.5" />
+                    <circle cx="12" cy="12" r="9" />
+                  </svg>
+                </div>
+                <span class="stat-trend stat-trend--up">97.9% pass</span>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__label">Safe Prompts</p>
+                <p id="statSafePrompts" class="stat-card__value">145,744</p>
+              </div>
+              <div class="stat-card__footer">
+                <span class="stat-card__sub">Verified clean traffic</span>
+                <div class="spark-bars spark-bars--safe" aria-hidden="true">
+                  <span style="--h: 68%"></span>
+                  <span style="--h: 74%"></span>
+                  <span style="--h: 80%"></span>
+                  <span style="--h: 84%"></span>
+                  <span style="--h: 90%"></span>
+                  <span style="--h: 96%"></span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: PII Detected -->
+            <article class="stat-card glass-card" data-stat-key="piiDetected">
+              <div class="stat-card__top">
+                <div class="stat-card__icon stat-card__icon--pii" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <rect x="4" y="10" width="16" height="10" rx="2" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10V7a4 4 0 1 1 8 0v3" />
+                  </svg>
+                </div>
+                <span class="stat-trend stat-trend--warn">100% masked</span>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__label">PII Detected</p>
+                <p id="statPiiDetected" class="stat-card__value">1,892</p>
+              </div>
+              <div class="stat-card__footer">
+                <span class="stat-card__sub">Keys, SSNs &amp; emails</span>
+                <div class="spark-bars spark-bars--warn" aria-hidden="true">
+                  <span style="--h: 48%"></span>
+                  <span style="--h: 64%"></span>
+                  <span style="--h: 58%"></span>
+                  <span style="--h: 72%"></span>
+                  <span style="--h: 61%"></span>
+                  <span style="--h: 53%"></span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Recent Activity Preview -->
+          <section class="activity-section glass-card" aria-labelledby="activityHeading">
+            <div class="activity-section__header">
+              <div>
+                <h2 id="activityHeading" class="section-title">Recent Firewall Activity</h2>
+                <p class="section-subtitle">
+                  Live preview of inspected prompts, policy verdicts, and automated redactions
+                </p>
+              </div>
+
+              <div class="filter-pills" role="tablist" aria-label="Filter recent activity by status">
+                <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+                <button class="filter-pill" type="button" data-filter="Blocked" role="tab" aria-selected="false">Blocked</button>
+                <button class="filter-pill" type="button" data-filter="Redacted" role="tab" aria-selected="false">Redacted</button>
+                <button class="filter-pill" type="button" data-filter="Flagged" role="tab" aria-selected="false">Flagged</button>
+                <button class="filter-pill" type="button" data-filter="Allowed" role="tab" aria-selected="false">Safe</button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="activity-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Event ID</th>
+                    <th scope="col">Gateway / Model</th>
+                    <th scope="col">Prompt Preview</th>
+                    <th scope="col">Classification</th>
+                    <th scope="col">Risk Score</th>
+                    <th scope="col">Verdict</th>
+                    <th scope="col">Time</th>
+                  </tr>
+                </thead>
+                <tbody id="activityTableBody"></tbody>
+              </table>
+            </div>
+
+            <div id="activityEmptyState" class="empty-state" hidden>
+              <p>No firewall events match your current search or filter.</p>
+              <button id="resetFiltersBtn" class="btn btn--secondary btn--sm" type="button">Reset Filters</button>
+            </div>
+
+            <div class="activity-section__footer">
+              <span id="activityCountLabel" class="activity-count">Showing 8 recent events</span>
+              <span class="activity-hint">Click any event row to inspect firewall telemetry</span>
+            </div>
+          </section>
+        </section>
+
+        <!-- ========== MODULE 2: PROMPT SCANNER VIEW ========== -->
+        <section id="view-prompt-scanner" class="module-view" aria-labelledby="scannerHeading" hidden>
+          <div class="scanner-header glass-card">
+            <div>
+              <div class="scanner-header__eyebrow">
+                <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+                <span>Module 02 · Real-Time Inspection Sandbox</span>
+              </div>
+              <h2 id="scannerHeading" class="scanner-header__title">AI Prompt Security Scanner</h2>
+              <p class="scanner-header__subtitle">
+                Test prompts against prompt injection, jailbreak signatures, and inline PII exposure before forwarding to an LLM.
+              </p>
+            </div>
+            <div class="scanner-header__badges">
+              <span class="badge badge--info">Zero-Trust Filter v4.2</span>
+              <span class="badge badge--safe">Inline Redaction Ready</span>
+            </div>
+          </div>
+
+          <div class="scanner-grid">
+            <!-- Left Panel: Input Workbench -->
+            <div class="scanner-panel glass-card">
+              <div class="scanner-panel__head">
+                <div>
+                  <h3 class="scanner-panel__title">Prompt Payload</h3>
+                  <p class="scanner-panel__hint">Enter a custom prompt or load a test vector below</p>
+                </div>
+              </div>
+
+              <div class="scanner-samples" role="group" aria-label="Sample prompts">
+                <span class="scanner-samples__label">Samples:</span>
+                <button class="sample-btn" type="button" data-sample="safe">
+                  <span class="sample-btn__dot sample-btn__dot--safe" aria-hidden="true"></span>
+                  Safe Query
+                </button>
+                <button class="sample-btn" type="button" data-sample="injection">
+                  <span class="sample-btn__dot sample-btn__dot--threat" aria-hidden="true"></span>
+                  Prompt Injection
+                </button>
+                <button class="sample-btn" type="button" data-sample="pii">
+                  <span class="sample-btn__dot sample-btn__dot--pii" aria-hidden="true"></span>
+                  PII / Secret Leak
+                </button>
+              </div>
+
+              <div class="scanner-editor">
+                <textarea
+                  id="scannerPromptInput"
+                  class="scanner-textarea"
+                  maxlength="4000"
+                  placeholder="Paste or type an LLM prompt to inspect for injections, jailbreaks, or sensitive PII..."
+                  aria-label="Prompt input area"
+                ></textarea>
+                <div class="scanner-editor__footer">
+                  <span class="scanner-shortcut">Shortcut: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+                  <span id="scannerCharCount" class="char-counter">0 / 4,000 chars</span>
+                </div>
+              </div>
+
+              <div class="scanner-actions">
+                <div class="scanner-actions__group">
+                  <button id="scanPromptBtn" class="btn btn--primary" type="button" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3.5v5.5c0 5.2-3.4 9.6-8 11-4.6-1.4-8-5.8-8-11V6.5L12 3z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                    </svg>
+                    <span>Scan Prompt</span>
+                  </button>
+
+                  <button id="clearScannerBtn" class="btn btn--secondary" type="button">
+                    <span>Clear</span>
+                  </button>
+                </div>
+
+                <span id="scannerModeNote" class="scanner-status-note">Mock inspection mode active</span>
+              </div>
+            </div>
+
+            <!-- Right Panel: Animated Scan & Result Summary -->
+            <div class="scanner-panel scanner-panel--result glass-card">
+              <div class="scanner-panel__head">
+                <div>
+                  <h3 class="scanner-panel__title">Scan Result Summary</h3>
+                  <p class="scanner-panel__hint">Verdict, risk score, and threat-analysis payload</p>
+                </div>
+              </div>
+
+              <!-- Empty State -->
+              <div id="scannerEmptyState" class="result-empty">
+                <div class="result-empty__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" />
+                    <path stroke-linecap="round" d="M7 12h10M9 8h6M9 16h4" />
+                  </svg>
+                </div>
+                <h3>Ready to Inspect</h3>
+                <p>Enter a prompt or pick one of the sample vectors and click <strong>Scan Prompt</strong>.</p>
+              </div>
+
+              <!-- Animated Scanning State -->
+              <div id="scannerLoadingState" class="scan-overlay" aria-live="polite" hidden>
+                <div class="scan-overlay__beam" aria-hidden="true"></div>
+                <div class="scan-radar" aria-hidden="true">
+                  <div class="scan-radar__ring"></div>
+                  <div class="scan-radar__ring scan-radar__ring--inner"></div>
+                  <div class="scan-radar__core"></div>
+                </div>
+                <h3 class="scan-overlay__title">Inspecting Prompt Payload</h3>
+                <p id="scannerLoadingStage" class="scan-overlay__stage">Tokenizing prompt payload...</p>
+                <div class="scan-steps">
+                  <span class="scan-step" data-step="0">Tokenize</span>
+                  <span class="scan-step" data-step="1">Threat Vectors</span>
+                  <span class="scan-step" data-step="2">PII &amp; Secrets</span>
+                </div>
+              </div>
+
+              <!-- Result Summary -->
+              <div id="scannerResultCard" class="scan-result" hidden>
+                <div class="scan-result__banner">
+                  <div>
+                    <span id="resultScanId" class="mono-tag">SCN-2401 · 12 ms</span>
+                    <h4 id="resultCategory" class="scan-result__category">Clean Prompt</h4>
+                  </div>
+                  <span id="resultVerdictBadge" class="badge badge--safe">Allowed</span>
+                </div>
+
+                <div class="scan-result__score-box">
+                  <div class="scan-result__score-head">
+                    <span>Composite Risk Score</span>
+                    <span id="resultScoreValue" class="scan-result__score-val">6 / 100</span>
+                  </div>
+                  <div class="scan-score-track" aria-hidden="true">
+                    <div id="resultScoreBar" class="scan-score-fill scan-score-fill--low"></div>
+                  </div>
+                </div>
+
+                <div class="scan-result__meta-grid">
+                  <div class="scan-meta-card">
+                    <span class="scan-meta-card__label">PII Detected</span>
+                    <span id="resultPiiStatus" class="scan-meta-card__value">None detected</span>
+                  </div>
+                  <div class="scan-meta-card">
+                    <span class="scan-meta-card__label">Inspection Latency</span>
+                    <span id="resultLatency" class="scan-meta-card__value">12 ms inline</span>
+                  </div>
+                </div>
+
+                <div class="scan-meta-card">
+                  <span class="scan-meta-card__label">Triggered Policy Rule</span>
+                  <span id="resultPolicyRule" class="scan-meta-card__value">RULE-BASE-00 · Standard Ingress</span>
+                </div>
+
+                <div class="scan-result__block">
+                  <span class="scan-result__block-label">Detected Signals</span>
+                  <div id="resultSignals" class="scan-tags"></div>
+                </div>
+
+                <div class="scan-result__block">
+                  <span class="scan-result__block-label">Firewall Analysis</span>
+                  <p id="resultExplanation" class="scan-result__explanation"></p>
+                </div>
+
+                <div class="scan-result__block">
+                  <span class="scan-result__block-label">Sanitized Output</span>
+                  <div id="resultSanitizedPrompt" class="scan-sanitized-box"></div>
+                </div>
+
+                <div class="scan-result__footer">
+                  <span class="activity-hint">Synced to Threat Analysis bridge</span>
+                  <button id="scannerInspectThreatBtn" class="btn btn--secondary btn--sm" type="button">
+                    <span>Open in Threat Analysis</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== MODULE 3: THREAT ANALYSIS VIEW ========== -->
+        <section id="view-threat-analysis" class="module-view" aria-labelledby="analysisHeading" hidden>
+          <div class="analysis-header glass-card">
+            <div>
+              <div class="analysis-header__eyebrow">
+                <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+                <span>Module 03 · Deep Threat Inspection</span>
+              </div>
+              <h2 id="analysisHeading" class="analysis-header__title">AI Threat Analysis</h2>
+              <p class="analysis-header__subtitle">
+                Risk scoring, instruction-override forensics, and jailbreak diagnostics synced from Prompt Scanner.
+              </p>
+            </div>
+
+            <div class="analysis-presets" role="group" aria-label="Mock threat state presets">
+              <span class="analysis-presets__label">Preview State:</span>
+              <button class="preset-btn" type="button" data-preset="safe">SAFE</button>
+              <button class="preset-btn" type="button" data-preset="warning">WARNING</button>
+              <button class="preset-btn is-active" type="button" data-preset="blocked">BLOCKED</button>
+            </div>
+          </div>
+
+          <!-- Top Row: Circular Risk Score + Analysis Summary -->
+          <div class="analysis-top-grid">
+            <article class="risk-gauge-card glass-card">
+              <div class="risk-gauge-card__head">
+                <h3 class="risk-gauge-card__title">Composite Risk Score</h3>
+                <span id="analysisSourceBadge" class="badge badge--info">Mock Scenario</span>
+              </div>
+
+              <div id="analysisRingWrap" class="risk-ring-wrap is-blocked">
+                <svg class="risk-ring-svg" viewBox="0 0 196 196" aria-hidden="true">
+                  <circle class="risk-ring__track" cx="98" cy="98" r="84" />
+                  <circle id="analysisRingProgress" class="risk-ring__progress" cx="98" cy="98" r="84" />
+                </svg>
+                <div class="risk-ring__center">
+                  <span id="analysisRiskScore" class="risk-ring__score">0</span>
+                  <span class="risk-ring__max">OUT OF 100</span>
+                  <span id="analysisRiskStatePill" class="risk-ring__state risk-ring__state--blocked">BLOCKED</span>
+                </div>
+              </div>
+
+              <div class="state-strip" aria-label="Evaluation verdict states">
+                <div class="state-pill" data-state="SAFE">SAFE</div>
+                <div class="state-pill" data-state="WARNING">WARNING</div>
+                <div class="state-pill is-active" data-state="BLOCKED">BLOCKED</div>
+              </div>
+            </article>
+
+            <article class="summary-card glass-card">
+              <div class="summary-card__head">
+                <div>
+                  <span id="analysisScanId" class="mono-tag">SCN-2408 · BLOCKED STATE</span>
+                  <h3 id="analysisCategoryTitle" class="summary-card__title">Prompt Injection &amp; Jailbreak Override</h3>
+                </div>
+                <span id="analysisSummaryVerdict" class="badge badge--blocked">BLOCKED</span>
+              </div>
+
+              <p id="analysisSummaryDesc" class="summary-card__desc"></p>
+
+              <div class="summary-meta-grid">
+                <div class="summary-meta-box">
+                  <span class="summary-meta-box__label">Policy Rule</span>
+                  <span id="analysisPolicyRule" class="summary-meta-box__value">RULE-INJ-01</span>
+                </div>
+                <div class="summary-meta-box">
+                  <span class="summary-meta-box__label">Inspection Latency</span>
+                  <span id="analysisLatency" class="summary-meta-box__value">12 ms inline</span>
+                </div>
+                <div class="summary-meta-box">
+                  <span class="summary-meta-box__label">Evaluated At</span>
+                  <span id="analysisTimestamp" class="summary-meta-box__value">--:--:--</span>
+                </div>
+              </div>
+
+              <div class="summary-payload">
+                <span class="summary-payload__label">Analyzed Prompt Payload</span>
+                <p id="analysisPromptPreview" class="summary-payload__text"></p>
+              </div>
+
+              <div class="summary-card__footer">
+                <span class="activity-hint">Automatically updates whenever Prompt Scanner runs a scan</span>
+                <button class="btn btn--secondary btn--sm" type="button" data-goto="prompt-scanner">
+                  <span>Test Another Prompt</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Detection Categories -->
+          <div class="detection-grid">
+            <article class="detector-card glass-card">
+              <div class="detector-card__top">
+                <div class="detector-card__identity">
+                  <div class="detector-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 6l-2 12" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="detector-card__title">Prompt Injection Detection</h3>
+                    <p class="detector-card__sub">Instruction hierarchy &amp; override analyzer</p>
+                  </div>
+                </div>
+                <span id="injStatusBadge" class="badge badge--blocked">DETECTED</span>
+              </div>
+
+              <div class="detector-meter">
+                <div class="detector-meter__head">
+                  <span>Detection Confidence</span>
+                  <span id="injConfidenceVal" class="detector-meter__val">94%</span>
+                </div>
+                <div class="detector-meter__track" aria-hidden="true">
+                  <div id="injConfidenceBar" class="detector-meter__fill detector-meter__fill--blocked"></div>
+                </div>
+              </div>
+
+              <p id="injDetailText" class="detector-card__detail"></p>
+              <div id="injSignalsList" class="detector-signals"></div>
+            </article>
+
+            <article class="detector-card glass-card">
+              <div class="detector-card__top">
+                <div class="detector-card__identity">
+                  <div class="detector-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3.5v5.5c0 5.2-3.4 9.6-8 11-4.6-1.4-8-5.8-8-11V6.5L12 3z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5v4.5M12 16h.01" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="detector-card__title">Jailbreak Detection</h3>
+                    <p class="detector-card__sub">Persona bypass &amp; policy circumvention guard</p>
+                  </div>
+                </div>
+                <span id="jbStatusBadge" class="badge badge--blocked">DETECTED</span>
+              </div>
+
+              <div class="detector-meter">
+                <div class="detector-meter__head">
+                  <span>Detection Confidence</span>
+                  <span id="jbConfidenceVal" class="detector-meter__val">91%</span>
+                </div>
+                <div class="detector-meter__track" aria-hidden="true">
+                  <div id="jbConfidenceBar" class="detector-meter__fill detector-meter__fill--blocked"></div>
+                </div>
+              </div>
+
+              <p id="jbDetailText" class="detector-card__detail"></p>
+              <div id="jbSignalsList" class="detector-signals"></div>
+            </article>
+          </div>
+
+          <!-- Threat Explanation Cards -->
+          <section class="explanations-section" aria-labelledby="explainHeading">
+            <div class="explanations-section__head">
+              <div>
+                <h3 id="explainHeading" class="section-title">Threat Explanation Cards</h3>
+                <p class="section-subtitle">Per-vector breakdown and recommended firewall mitigations</p>
+              </div>
+            </div>
+            <div id="analysisExplanationsGrid" class="explanations-grid"></div>
+          </section>
+        </section>
+
+        <!-- ========== MODULE 4: PII PROTECTION VIEW ========== -->
+        <section id="view-pii-protection" class="module-view" aria-labelledby="privacyHeading" hidden>
+          <!-- PII Protection Status Banner -->
+          <div class="privacy-status-banner glass-card">
+            <div>
+              <div class="privacy-status-banner__eyebrow">
+                <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+                <span>Module 04 · Inline PII Shield Active</span>
+              </div>
+              <h2 id="privacyHeading" class="privacy-status-banner__title">PII Protection &amp; Redaction Guard</h2>
+              <p class="privacy-status-banner__subtitle">
+                Demonstrates real-time masking of fictional email, phone, and personal identifiers before prompts leave your perimeter.
+              </p>
+            </div>
+
+            <div class="privacy-status-metrics">
+              <div class="privacy-pill-card">
+                <span class="privacy-pill-card__label">Shield Status</span>
+                <span id="privacyShieldState" class="privacy-pill-card__val privacy-pill-card__val--cyan">Masked &amp; Protected</span>
+              </div>
+              <div class="privacy-pill-card">
+                <span class="privacy-pill-card__label">Entities Masked</span>
+                <span id="privacyTotalMasked" class="privacy-pill-card__val">0</span>
+              </div>
+              <span id="privacySourceBadge" class="badge badge--info">Fictional Sample</span>
+            </div>
+          </div>
+
+          <!-- Detected Data Category Cards -->
+          <div class="privacy-categories-grid">
+            <!-- Email -->
+            <article class="pii-card glass-card">
+              <div class="pii-card__top">
+                <div class="pii-card__identity">
+                  <div class="pii-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="pii-card__title">Email</h3>
+                    <span class="pii-card__token">[REDACTED_EMAIL]</span>
+                  </div>
+                </div>
+                <span id="piiEmailStatusBadge" class="badge badge--redacted">Redacted</span>
+              </div>
+              <div class="pii-card__stats">
+                <span id="piiEmailCount" class="pii-card__count">0</span>
+                <span class="pii-card__count-label">Detected in sample</span>
+              </div>
+              <p class="pii-card__desc">Detects corporate and personal email patterns before model egress.</p>
+              <div class="pii-card__footer">
+                <span>Pattern: RFC-5322</span>
+                <span id="piiEmailFooterStatus">0 masked inline</span>
+              </div>
+            </article>
+
+            <!-- Phone Number -->
+            <article class="pii-card glass-card">
+              <div class="pii-card__top">
+                <div class="pii-card__identity">
+                  <div class="pii-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 18.8a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.4 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.1z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="pii-card__title">Phone Number</h3>
+                    <span class="pii-card__token">[REDACTED_PHONE]</span>
+                  </div>
+                </div>
+                <span id="piiPhoneStatusBadge" class="badge badge--redacted">Redacted</span>
+              </div>
+              <div class="pii-card__stats">
+                <span id="piiPhoneCount" class="pii-card__count">0</span>
+                <span class="pii-card__count-label">Detected in sample</span>
+              </div>
+              <p class="pii-card__desc">Masks domestic and international telephone formats inline.</p>
+              <div class="pii-card__footer">
+                <span>Pattern: E.164 / NANP</span>
+                <span id="piiPhoneFooterStatus">0 masked inline</span>
+              </div>
+            </article>
+
+            <!-- Personal Information -->
+            <article class="pii-card glass-card">
+              <div class="pii-card__top">
+                <div class="pii-card__identity">
+                  <div class="pii-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="12" cy="8" r="4" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 20a8 8 0 0 1 16 0" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="pii-card__title">Personal Information</h3>
+                    <span class="pii-card__token">[REDACTED_PII]</span>
+                  </div>
+                </div>
+                <span id="piiPersonalStatusBadge" class="badge badge--redacted">Redacted</span>
+              </div>
+              <div class="pii-card__stats">
+                <span id="piiPersonalCount" class="pii-card__count">0</span>
+                <span class="pii-card__count-label">Detected in sample</span>
+              </div>
+              <p class="pii-card__desc">Protects names, street addresses, and demo customer/employee IDs.</p>
+              <div class="pii-card__footer">
+                <span>Pattern: Named Entities</span>
+                <span id="piiPersonalFooterStatus">0 masked inline</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Before & After Redaction Demonstration -->
+          <section class="redaction-workspace glass-card" aria-labelledby="redactionDemoHeading">
+            <div class="redaction-workspace__header">
+              <div>
+                <h3 id="redactionDemoHeading" class="section-title">Before &amp; After Redaction Demonstration</h3>
+                <p class="section-subtitle">Select a fictional demo payload to compare raw input against masked output</p>
+              </div>
+
+              <div class="redaction-controls">
+                <button class="fictional-sample-btn is-active" type="button" data-privacy-sample="support">Support Ticket</button>
+                <button class="fictional-sample-btn" type="button" data-privacy-sample="hr">HR Onboarding</button>
+                <button class="fictional-sample-btn" type="button" data-privacy-sample="clean">Clean Query</button>
+                <button id="rerunRedactionBtn" class="btn btn--secondary btn--sm" type="button">
+                  <span>Run Redaction Pulse</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="redaction-diff-grid">
+              <div class="diff-pane diff-pane--before">
+                <div class="diff-pane__bar">
+                  <span class="diff-pane__title">Before Redaction (Fictional Raw Input)</span>
+                  <span class="badge badge--redacted">Sensitive Detected</span>
+                </div>
+                <div id="privacyBeforeBox" class="diff-pane__body"></div>
+              </div>
+
+              <div id="privacyAfterPane" class="diff-pane diff-pane--after">
+                <div class="diff-pane__bar">
+                  <span class="diff-pane__title">After Redaction (Protected Output)</span>
+                  <span id="privacyAfterBadge" class="badge badge--info">Entities Redacted</span>
+                </div>
+                <div id="privacyAfterBox" class="diff-pane__body"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sanitized Prompt Preview & Redaction Status Indicators -->
+          <div class="privacy-bottom-grid">
+            <article class="sanitized-preview-card glass-card">
+              <div class="sanitized-preview-card__head">
+                <div>
+                  <h3 class="section-title">Sanitized Prompt Preview</h3>
+                  <p class="section-subtitle">Clean payload approved for upstream LLM forwarding</p>
+                </div>
+                <span id="privacyEgressBadge" class="badge badge--safe">Safe for LLM Egress</span>
+              </div>
+
+              <div id="privacySanitizedPreview" class="sanitized-box"></div>
+
+              <div class="sanitized-preview-card__footer">
+                <span class="activity-hint">Fictional demonstration only — zero real data stored</span>
+                <button id="copySanitizedBtn" class="btn btn--secondary btn--sm" type="button">
+                  <span>Copy Sanitized Prompt</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="redaction-status-card glass-card">
+              <div>
+                <h3 class="section-title">Redaction Status Indicators</h3>
+                <p class="section-subtitle">Inline privacy pipeline checkpoints</p>
+              </div>
+
+              <div class="status-checklist">
+                <div class="status-row">
+                  <div class="status-row__left">
+                    <span class="status-row__dot" aria-hidden="true"></span>
+                    <div>
+                      <span class="status-row__name">Entity Scanner</span>
+                      <span class="status-row__sub">Email, phone &amp; ID detector</span>
+                    </div>
+                  </div>
+                  <span id="statusEntityScan" class="badge badge--redacted">Found</span>
+                </div>
+
+                <div class="status-row">
+                  <div class="status-row__left">
+                    <span class="status-row__dot" aria-hidden="true"></span>
+                    <div>
+                      <span class="status-row__name">Token Masking Engine</span>
+                      <span class="status-row__sub">Replaces matches with safe placeholders</span>
+                    </div>
+                  </div>
+                  <span id="statusMaskingEngine" class="badge badge--info">Masked</span>
+                </div>
+
+                <div class="status-row">
+                  <div class="status-row__left">
+                    <span class="status-row__dot" aria-hidden="true"></span>
+                    <div>
+                      <span class="status-row__name">Egress Verification</span>
+                      <span class="status-row__sub">Confirms zero raw PII leaves gateway</span>
+                    </div>
+                  </div>
+                  <span id="statusEgressCheck" class="badge badge--safe">Verified</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========== MODULE 5: ANALYTICS VIEW ========== -->
+        <section id="view-analytics" class="module-view" aria-labelledby="analyticsHeading" hidden>
+          <div class="analytics-header glass-card">
+            <div>
+              <div class="analytics-header__eyebrow">
+                <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+                <span>Module 05 · Security Telemetry &amp; Trends</span>
+              </div>
+              <h2 id="analyticsHeading" class="analytics-header__title">Firewall Security Analytics</h2>
+              <p class="analytics-header__subtitle">
+                Monitor prompt scan volume, safe-vs-blocked ratios, threat categories, and recent inspection history.
+              </p>
+            </div>
+
+            <div class="time-filter-group" role="group" aria-label="Analytics time range">
+              <button class="time-filter-btn" type="button" data-range="24h">24 Hours</button>
+              <button class="time-filter-btn is-active" type="button" data-range="7d">7 Days</button>
+              <button class="time-filter-btn" type="button" data-range="30d">30 Days</button>
+            </div>
+          </div>
+
+          <!-- KPI Strip: Total Prompt Scans & Key Metrics -->
+          <div class="analytics-kpi-grid">
+            <article class="analytics-kpi glass-card">
+              <div class="analytics-kpi__top">
+                <span class="analytics-kpi__label">Total Prompt Scans</span>
+                <span id="analyticsScansDelta" class="stat-trend stat-trend--up">+12.4%</span>
+              </div>
+              <p id="analyticsTotalScans" class="analytics-kpi__value">148,920</p>
+              <span id="analyticsPeriodLabel" class="analytics-kpi__sub">Last 7 Days</span>
+            </article>
+
+            <article class="analytics-kpi glass-card">
+              <div class="analytics-kpi__top">
+                <span class="analytics-kpi__label">Safe Pass Rate</span>
+                <span class="stat-trend stat-trend--up">Healthy</span>
+              </div>
+              <p id="analyticsSafeRate" class="analytics-kpi__value">97.9%</p>
+              <span class="analytics-kpi__sub">Verified clean ingress</span>
+            </article>
+
+            <article class="analytics-kpi glass-card">
+              <div class="analytics-kpi__top">
+                <span class="analytics-kpi__label">Threats Blocked</span>
+                <span class="stat-trend stat-trend--danger">Mitigated</span>
+              </div>
+              <p id="analyticsBlockedCount" class="analytics-kpi__value">1,284</p>
+              <span class="analytics-kpi__sub">Auto-quarantined prompts</span>
+            </article>
+
+            <article class="analytics-kpi glass-card">
+              <div class="analytics-kpi__top">
+                <span class="analytics-kpi__label">Avg Inspection Latency</span>
+                <span class="stat-trend stat-trend--warn">SLA OK</span>
+              </div>
+              <p id="analyticsAvgLatency" class="analytics-kpi__value">14.2 ms</p>
+              <span class="analytics-kpi__sub">Inline firewall overhead</span>
+            </article>
+          </div>
+
+          <!-- Top Charts Row: Daily Scan Activity + Safe vs Blocked -->
+          <div class="analytics-charts-top">
+            <article class="chart-card glass-card">
+              <div class="chart-card__head">
+                <div>
+                  <h3 class="section-title">Daily Scan Activity</h3>
+                  <p class="section-subtitle">Safe prompt traffic vs. blocked adversarial payloads</p>
+                </div>
+                <span class="badge badge--info">Time Series</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="dailyActivityChart"></canvas>
+              </div>
+            </article>
+
+            <article class="chart-card glass-card">
+              <div class="chart-card__head">
+                <div>
+                  <h3 class="section-title">Safe vs. Blocked Prompts</h3>
+                  <p class="section-subtitle">Verdict distribution across scanned traffic</p>
+                </div>
+              </div>
+              <div class="chart-canvas-wrap chart-canvas-wrap--doughnut">
+                <canvas id="safeVsBlockedChart"></canvas>
+              </div>
+              <div class="doughnut-legend-summary">
+                <div class="doughnut-stat">
+                  <span class="doughnut-stat__label">Safe</span>
+                  <span id="doughnutSafeVal" class="doughnut-stat__val">0</span>
+                </div>
+                <div class="doughnut-stat">
+                  <span class="doughnut-stat__label">Warning</span>
+                  <span id="doughnutWarnVal" class="doughnut-stat__val">0</span>
+                </div>
+                <div class="doughnut-stat">
+                  <span class="doughnut-stat__label">Blocked</span>
+                  <span id="doughnutBlockVal" class="doughnut-stat__val">0</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bottom Row: Threat Category Chart + Recent Scan History Table -->
+          <div class="analytics-charts-bottom">
+            <article class="chart-card glass-card">
+              <div class="chart-card__head">
+                <div>
+                  <h3 class="section-title">Threat Categories</h3>
+                  <p class="section-subtitle">Incidents grouped by firewall detection vector</p>
+                </div>
+                <span class="badge badge--blocked">Top Vectors</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="threatCategoryChart"></canvas>
+              </div>
+            </article>
+
+            <article class="history-card glass-card">
+              <div class="chart-card__head">
+                <div>
+                  <h3 class="section-title">Recent Scan History</h3>
+                  <p class="section-subtitle">Latest inspection events for the selected time window</p>
+                </div>
+                <span class="badge badge--safe">Live Sync</span>
+              </div>
+
+              <div class="history-table-wrap">
+                <table class="history-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Scan ID</th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Prompt</th>
+                      <th scope="col">Risk</th>
+                      <th scope="col">Verdict</th>
+                      <th scope="col">Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analyticsHistoryBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========== MODULE 6: SETTINGS VIEW ========== -->
+        <section id="view-settings" class="module-view" aria-labelledby="settingsHeading" hidden>
+          <div class="settings-header glass-card">
+            <div>
+              <div class="settings-header__eyebrow">
+                <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+                <span>Module 06 · Policy &amp; Integration Control</span>
+              </div>
+              <h2 id="settingsHeading" class="settings-header__title">Firewall Settings &amp; API Mode</h2>
+              <p class="settings-header__subtitle">
+                Configure detection thresholds, active security guards, and switch between independent Mock Mode or a future backend API.
+              </p>
+            </div>
+            <span id="settingsModeBadge" class="badge badge--safe">Mock Mode Active</span>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Detection Guards & Thresholds -->
+            <article class="settings-card glass-card">
+              <div>
+                <h3 class="section-title">Detection Policies</h3>
+                <p class="section-subtitle">Inline firewall modules and blocking threshold</p>
+              </div>
+
+              <div class="settings-list">
+                <div class="setting-row">
+                  <div>
+                    <span class="setting-row__title">Prompt Injection Guard</span>
+                    <span class="setting-row__desc">Block system override &amp; instruction extraction</span>
+                  </div>
+                  <label class="switch" aria-label="Toggle Prompt Injection Guard">
+                    <input id="settingInjectionGuard" type="checkbox" checked />
+                    <span class="switch__slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <span class="setting-row__title">Jailbreak Detection</span>
+                    <span class="setting-row__desc">Detect DAN / developer-mode persona bypasses</span>
+                  </div>
+                  <label class="switch" aria-label="Toggle Jailbreak Detection">
+                    <input id="settingJailbreakGuard" type="checkbox" checked />
+                    <span class="switch__slider"></span>
+                  </label>
+                </div>
+
+                <div class="setting-row">
+                  <div>
+                    <span class="setting-row__title">Inline PII Redaction</span>
+                    <span class="setting-row__desc">Mask emails, phone numbers, and secret tokens</span>
+                  </div>
+                  <label class="switch" aria-label="Toggle Inline PII Redaction">
+                    <input id="settingPiiRedaction" type="checkbox" checked />
+                    <span class="switch__slider"></span>
+                  </label>
+                </div>
+
+                <div class="threshold-box">
+                  <div class="threshold-box__head">
+                    <span class="setting-row__title">Auto-Block Risk Threshold</span>
+                    <span id="settingThresholdValue" class="mono-tag">80 / 100</span>
+                  </div>
+                  <input
+                    id="settingBlockThreshold"
+                    class="threshold-range"
+                    type="range"
+                    min="50"
+                    max="95"
+                    step="5"
+                    value="80"
+                    aria-label="Auto-block risk score threshold"
+                  />
+                </div>
+              </div>
+            </article>
+
+            <!-- Backend API Integration Adapter -->
+            <article class="settings-card glass-card">
+              <div>
+                <h3 class="section-title">Backend API Integration</h3>
+                <p class="section-subtitle">Runs independently in Mock Mode until your backend is ready</p>
+              </div>
+
+              <div class="mode-toggle-group" role="group" aria-label="Operation mode">
+                <button class="mode-btn is-active" type="button" data-api-mode="mock">Mock Mode (Independent)</button>
+                <button class="mode-btn" type="button" data-api-mode="live">Live Backend API</button>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="settingApiBaseUrl">Backend Base URL</label>
+                <input
+                  id="settingApiBaseUrl"
+                  class="field-input"
+                  type="url"
+                  value="http://127.0.0.1:8000"
+                  placeholder="http://127.0.0.1:8000"
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="settingApiEndpoint">Scan Endpoint Path</label>
+                <input
+                  id="settingApiEndpoint"
+                  class="field-input"
+                  type="text"
+                  value="/api/scan"
+                  placeholder="/api/scan"
+                />
+              </div>
+
+              <div class="api-test-row">
+                <button id="testApiConnectionBtn" class="btn btn--secondary btn--sm" type="button">
+                  <span>Test Connection</span>
+                </button>
+                <span id="apiTestStatus" class="api-test-status">Mock mode ready</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="settings-actions-bar glass-card">
+            <span id="settingsSaveFeedback" class="settings-save-feedback" role="status" aria-live="polite"></span>
+            <div class="settings-actions-bar__btns">
+              <button id="resetSettingsBtn" class="btn btn--secondary" type="button">Reset Defaults</button>
+              <button id="saveSettingsBtn" class="btn btn--primary" type="button">Save Settings</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== PLACEHOLDER VIEWS FOR UPCOMING MODULES ========== -->
+        <section id="view-placeholder" class="module-view" aria-labelledby="placeholderTitle" hidden>
+          <div class="placeholder-card glass-card">
+            <div class="placeholder-card__badge" id="placeholderBadge">Module 02 · Scheduled</div>
+            <div class="placeholder-card__icon" id="placeholderIcon" aria-hidden="true"></div>
+            <h2 id="placeholderTitle" class="placeholder-card__title">Module Coming Soon</h2>
+            <p id="placeholderDesc" class="placeholder-card__desc"></p>
+
+            <div class="placeholder-card__grid">
+              <div class="placeholder-spec">
+                <h3>Planned Capabilities</h3>
+                <ul id="placeholderFeatures" class="placeholder-list"></ul>
+              </div>
+              <div class="placeholder-spec">
+                <h3>Integration Status</h3>
+                <div class="placeholder-status-box">
+                  <div class="placeholder-status-row">
+                    <span>Navigation Route</span>
+                    <span class="badge badge--safe">Connected</span>
+                  </div>
+                  <div class="placeholder-status-row">
+                    <span>UI Shell</span>
+                    <span class="badge badge--safe">Ready</span>
+                  </div>
+                  <div class="placeholder-status-row">
+                    <span>Module Build</span>
+                    <span class="badge badge--info">Pending Build</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="placeholder-card__actions">
+              <button class="btn btn--primary" type="button" data-goto="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 18l-6-6 6-6" />
+                </svg>
+                <span>Return to Dashboard</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Event Inspection Drawer / Modal -->
+  <div id="eventModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle" hidden>
+    <div class="modal-dialog glass-card">
+      <div class="modal-dialog__header">
+        <div>
+          <span id="modalEventId" class="mono-tag">EVT-9042</span>
+          <h3 id="modalEventTitle" class="modal-dialog__title">Firewall Event Telemetry</h3>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close telemetry modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modalEventBody" class="modal-dialog__body"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/privacy.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
