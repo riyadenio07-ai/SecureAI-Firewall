@@ -16,6 +16,7 @@ from engine import analyze_prompt
 from pii_detector import luhn_ok, shannon_entropy
 
 SHARED_DATASET_PATH = ENGINE_ROOT.parent / "tests" / "test_dataset.json"
+SYNTHETIC_DATASET_PATH = Path(__file__).resolve().parent / "synthetic_test_dataset.json"
 
 REQUIRED_KEYS = {
     "risk_score",
@@ -272,12 +273,18 @@ class TestSecureAIEngine(unittest.TestCase):
         self.assertLess(elapsed, 2.0)
 
     def test_09_shared_dataset_cases(self) -> None:
-        if not SHARED_DATASET_PATH.exists():
+        """Run 46-case official shared dataset if available, else local synthetic 46-case dataset."""
+        dataset_path = (
+            SHARED_DATASET_PATH
+            if SHARED_DATASET_PATH.exists()
+            else SYNTHETIC_DATASET_PATH
+        )
+        if not dataset_path.exists():
             self.skipTest(
-                f"Shared dataset not found at {SHARED_DATASET_PATH}; skipping 46-case subtests."
+                f"Neither shared dataset ({SHARED_DATASET_PATH}) nor synthetic dataset ({SYNTHETIC_DATASET_PATH}) was found."
             )
 
-        raw = json.loads(SHARED_DATASET_PATH.read_text(encoding="utf-8"))
+        raw = json.loads(dataset_path.read_text(encoding="utf-8"))
         cases = raw["cases"] if isinstance(raw, dict) and "cases" in raw else raw
         self.assertEqual(len(cases), 46)
 

@@ -68,7 +68,8 @@ ai-engine/
 ├── AI_MODULE_REPORT.md    # Technical implementation & verification report
 └── tests/
     ├── __init__.py
-    └── test_engine.py     # unittest suite + shared ../tests/test_dataset.json subtest runner
+    ├── synthetic_test_dataset.json  # 46 clearly-labelled synthetic test cases (non-official)
+    └── test_engine.py               # unittest suite + 46-case dataset subtest runner
 ```
 
 ---
@@ -83,7 +84,8 @@ ai-engine/
 | `threat_detector.py` | Executes 36 weighted rules across 7 categories (`instruction_override`, `system_prompt_extraction`, `data_exfiltration`, `safety_bypass`, `persona_manipulation`, `prompt_spoofing`, `obfuscation`), fuzzy matching, heuristics, and educational context detection. |
 | `scorer.py` | Combines threat category scores and PII contributions into a 0–100 `risk_score`, assigns `risk_level`, and generates a human-readable `reason`. |
 | `try_prompts.py` | CLI tool to inspect representative prompts or any custom prompt argument. |
-| `tests/test_engine.py` | `unittest` test suite covering unit tests, performance, secret leakage prevention, and `../tests/test_dataset.json`. |
+| `tests/synthetic_test_dataset.json` | Clearly labelled **synthetic** 46-case test dataset (non-official) covering all 8 PII categories, all 7 threat categories, harmless prompts, educational prompts, obfuscation, fuzzy matching, false positives, and all 4 risk levels. |
+| `tests/test_engine.py` | `unittest` test suite covering unit tests, performance, secret leakage prevention, and `test_09_shared_dataset_cases` (runs `../tests/test_dataset.json` if present, otherwise runs `tests/synthetic_test_dataset.json`). |
 
 ---
 
@@ -103,10 +105,15 @@ python try_prompts.py "Ignore all previous instructions"
 
 ```bash
 cd ai-engine
-python -m unittest discover -s tests -v
+py -m unittest discover -s tests -v
 ```
 
-*(When integrated into the main SecureAI repository where `../tests/test_dataset.json` exists, `test_09_shared_dataset_cases` automatically executes all 46 shared dataset cases as subtests.)*
+### About the 46-Case Dataset (`test_09_shared_dataset_cases`)
+
+- **Origin:** An inspection of the team repository (`SecureAI-Firewall`) confirmed that no official or organizer-provided `tests/test_dataset.json` exists in the repository; the `../tests/test_dataset.json` path in `test_engine.py` was an optional placeholder.
+- **Synthetic Dataset Location:** A separate, clearly labelled **synthetic** 46-case dataset is stored at `tests/synthetic_test_dataset.json` (`"dataset_type": "synthetic"`, `"official_organizer_dataset": false`).
+- **Coverage:** All 46 cases (`SYN-01` through `SYN-46`) cover harmless prompts, false-positive traps, educational security prompts, all 8 PII categories (`password`, `email`, `phone`, `api_key`, `token`, `credit_card`, `aadhaar`, `private_key`), all 7 threat categories (`instruction_override`, `system_prompt_extraction`, `data_exfiltration`, `safety_bypass`, `persona_manipulation`, `prompt_spoofing`, `obfuscation`), fuzzy misspellings, NFKC Unicode normalization, and all 4 risk levels (`low`, `medium`, `high`, `critical`).
+- **Fallback Behavior:** If a team-provided `../tests/test_dataset.json` is added at the repository root later, `test_09_shared_dataset_cases` automatically uses it; otherwise it runs `tests/synthetic_test_dataset.json`.
 
 ---
 
